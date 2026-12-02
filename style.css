@@ -74,6 +74,15 @@
 
     --animal-selection-bg: #e9c46a;
     --animal-selection-fg: #2b2620;
+
+    /* Toast Modal Palette (Light: crispy golden crust + buttery toasted crumb) */
+    --toast-crust-top: #c86d24;
+    --toast-crust-mid: #b35a1a;
+    --toast-crust-bottom: #8e4210;
+    --toast-crumb-base: #fdf4db;
+    --toast-crumb-glow: rgba(232, 152, 54, 0.24);
+    --toast-crumb-ring: rgba(196, 114, 38, 0.22);
+    --toast-crumb-pore: rgba(186, 118, 48, 0.11);
 }
 
 /* Cozy Starry Island Night Mode (warm cocoa, never cold blue-black) */
@@ -121,6 +130,15 @@
     --animal-shadow-base: 0 4px 14px 0 rgba(15, 10, 5, 0.35);
     --animal-shadow-lg: 0 14px 32px 0 rgba(10, 6, 3, 0.55);
     --animal-shadow-btn: #1a140f;
+
+    /* Toast Modal Palette (Dark: caramelized cocoa-toast crust + warm toasted brioche) */
+    --toast-crust-top: #a65924;
+    --toast-crust-mid: #854318;
+    --toast-crust-bottom: #5e2d0e;
+    --toast-crumb-base: #33261b;
+    --toast-crumb-glow: rgba(214, 128, 44, 0.2);
+    --toast-crumb-ring: rgba(186, 108, 40, 0.3);
+    --toast-crumb-pore: rgba(245, 206, 146, 0.06);
 }
 
 *, *::before, *::after {
@@ -201,9 +219,7 @@ select:focus-visible {
     position: sticky;
     top: 0;
     z-index: 30;
-    background: color-mix(in srgb, var(--animal-bg) 90%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: var(--animal-bg);
     border-bottom: 2px dashed var(--animal-border-light);
 }
 
@@ -374,7 +390,7 @@ select:focus-visible {
     box-shadow: var(--animal-shadow-sm);
     display: inline-grid;
     place-items: center;
-    transition: all var(--animal-fast) var(--animal-ease);
+    transition: border-color var(--animal-fast) var(--animal-ease), color var(--animal-fast) var(--animal-ease), transform var(--animal-fast) var(--animal-ease);
 }
 
 .icon-btn svg {
@@ -541,19 +557,17 @@ select:focus-visible {
     flex-wrap: wrap;
 }
 
-/* Double-layer note label accent (inspired by Animal Island Title variant="layer") */
+/* Clean Animal Island section label pill */
 .panel-label {
-    position: relative;
     display: inline-flex;
     align-items: center;
     padding: 5px 14px;
-    border-radius: 12px;
+    border-radius: var(--animal-radius-pill);
     background: var(--animal-primary);
     color: #FFFFFF;
     font-size: 0.85rem;
     font-weight: 800;
     letter-spacing: 0.02em;
-    box-shadow: -3px -3px 0 0 var(--animal-primary-shadow);
 }
 
 .status-pill {
@@ -1178,7 +1192,7 @@ select:focus-visible {
     font-size: 0.78rem;
     font-weight: 700;
     box-shadow: var(--animal-shadow-sm);
-    transition: all var(--animal-fast) var(--animal-ease);
+    transition: background-color var(--animal-fast) var(--animal-ease), border-color var(--animal-fast) var(--animal-ease), color var(--animal-fast) var(--animal-ease), transform var(--animal-fast) var(--animal-ease);
 }
 
 .act-btn svg {
@@ -1332,36 +1346,64 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Modals (SVG Blob Clip-Path + Sunny Yellow Confirm Button!)
+   Modals — Cozy Toasted Bread Slice (Bánh Toast) + Sunny Butter Confirm Button
    ========================================================================== */
 .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(61, 52, 40, 0.42);
-    backdrop-filter: blur(4px);
+    background: rgba(45, 34, 24, 0.48);
     display: grid;
     place-items: center;
     padding: 16px;
     overflow-y: auto;
     user-select: none;
-    animation: animalFadeIn 0.22s var(--animal-ease);
+    animation: animalFadeIn 0.18s var(--animal-ease);
 }
 
+/* Wrapper without expensive per-frame Gaussian drop-shadow filter */
+.modal-toast-wrap {
+    width: 100%;
+    max-width: 620px;
+    animation: animalZoomIn 0.2s var(--animal-ease);
+    will-change: transform, opacity;
+}
+
+.modal-toast-wrap-sm {
+    max-width: 530px;
+}
+
+/* Outer crispy toasted crust layer */
+.modal-toast-shell {
+    clip-path: url(#animal-toast-clip);
+    background: linear-gradient(
+        180deg,
+        var(--toast-crust-top) 0%,
+        var(--toast-crust-mid) 45%,
+        var(--toast-crust-bottom) 100%
+    );
+    padding: 13px 15px 15px;
+}
+
+/* Inner soft toasted crumb surface */
 .modal-card {
     width: 100%;
-    max-width: 600px;
-    background: var(--animal-bg-content);
+    background-color: var(--toast-crumb-base);
+    background-image:
+        radial-gradient(ellipse 68% 58% at 50% 48%, var(--toast-crumb-glow) 0%, transparent 72%),
+        radial-gradient(circle, var(--toast-crumb-pore) 1.6px, transparent 1.6px),
+        radial-gradient(circle, var(--toast-crumb-pore) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 14px 14px;
+    background-position: center, 0 0, 7px 7px;
+    box-shadow: inset 0 0 22px var(--toast-crumb-ring);
     color: var(--animal-text-body);
-    /* Signature Animal Island SVG blob clip-path */
-    clip-path: url(#animal-modal-clip);
-    padding: 46px 52px 42px;
-    animation: animalZoomIn 0.28s var(--animal-ease);
+    clip-path: url(#animal-toast-clip);
+    padding: 40px 56px 38px;
     user-select: text;
 }
 
 .modal-card-sm {
-    max-width: 500px;
+    padding: 36px 50px 34px;
 }
 
 @keyframes animalFadeIn {
@@ -1746,11 +1788,16 @@ select:focus-visible {
         flex-wrap: wrap;
         padding-left: 58px;
     }
-    .modal-card {
-        padding: 34px 24px 28px;
+    .modal-toast-shell {
         clip-path: none;
-        border-radius: 28px;
-        border: 2px solid var(--animal-border-light);
+        border-radius: 32px 32px 24px 24px;
+        padding: 10px;
+    }
+    .modal-card,
+    .modal-card-sm {
+        padding: 26px 20px 24px;
+        clip-path: none;
+        border-radius: 24px 24px 16px 16px;
     }
     .form-grid,
     .direction-picker {

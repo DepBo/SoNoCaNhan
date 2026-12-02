@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Animal Island UI signature SVG blob clip-path for Modals -->
+    <!-- Animal Island UI signature Toast-slice SVG clip-path for Modals -->
     <svg class="sr-svg-defs" aria-hidden="true" focusable="false">
         <defs>
-            <clipPath id="animal-modal-clip" clipPathUnits="objectBoundingBox">
-                <path d="M0.501,0.005 L0.501,0.005 L0.523,0.005 L0.549,0.006 C0.704,0.01,0.796,0.017,0.825,0.027 L0.827,0.028 C0.872,0.045,0.939,0.044,0.978,0.17 C1,0.254,1,0.365,0.99,0.505 L0.988,0.513 C0.979,0.558,0.971,0.598,0.965,0.633 C0.956,0.689,0.979,0.77,0.964,0.865 C0.953,0.928,0.921,0.966,0.869,0.979 C0.821,0.986,0.773,0.992,0.726,0.995 L0.712,0.996 L0.694,0.997 C0.648,1,0.586,1,0.507,1 L0.501,1 L0.464,1 C0.385,1,0.325,0.998,0.283,0.995 C0.234,0.992,0.184,0.987,0.133,0.979 C0.081,0.966,0.05,0.928,0.039,0.865 C0.023,0.77,0.047,0.689,0.037,0.633 C0.031,0.595,0.023,0.552,0.013,0.505 C-0.006,0.365,-0.002,0.254,0.024,0.17 C0.064,0.045,0.13,0.045,0.174,0.028 L0.175,0.028 C0.204,0.017,0.303,0.009,0.474,0.005 L0.501,0.005"/>
+            <clipPath id="animal-toast-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.50,0.008 C 0.72,0.008 0.87,0.02 0.94,0.075 C 0.995,0.125 1.00,0.225 0.982,0.305 C 0.972,0.35 0.946,0.378 0.942,0.415 L 0.942,0.895 C 0.942,0.958 0.908,0.992 0.845,0.992 L 0.155,0.992 C 0.092,0.992 0.058,0.958 0.058,0.895 L 0.058,0.415 C 0.054,0.378 0.028,0.35 0.018,0.305 C 0.00,0.225 0.005,0.125 0.06,0.075 C 0.13,0.02 0.28,0.008 0.50,0.008 Z"/>
             </clipPath>
         </defs>
     </svg>
@@ -225,7 +225,9 @@
 
     <!-- Modal: Add / Edit Entry -->
     <div id="entry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" hidden>
-        <div class="modal-card" data-direction="receivable">
+        <div class="modal-toast-wrap">
+            <div class="modal-toast-shell">
+                <div class="modal-card" data-direction="receivable">
             <div class="modal-header">
                 <h2 id="entry-modal-title">Ghi khoản mới</h2>
                 <button type="button" class="icon-btn modal-close" data-close-modal="entry-modal" aria-label="Đóng hộp thoại">
@@ -309,12 +311,16 @@
                     <button type="submit" id="entry-submit-btn" class="btn btn-primary">Lưu vào sổ</button>
                 </div>
             </form>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- Modal: Partial Payment & History -->
     <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" hidden>
-        <div class="modal-card modal-card-sm">
+        <div class="modal-toast-wrap modal-toast-wrap-sm">
+            <div class="modal-toast-shell">
+                <div class="modal-card modal-card-sm">
             <div class="modal-header">
                 <h2 id="payment-modal-title">Ghi nhận thanh toán</h2>
                 <button type="button" class="icon-btn modal-close" data-close-modal="payment-modal" aria-label="Đóng hộp thoại">
@@ -355,6 +361,8 @@
             <div id="payment-history-section" class="payment-history-section" hidden>
                 <h3>Lịch sử thanh toán</h3>
                 <ul id="payment-history-list" class="payment-history-list"></ul>
+            </div>
+                </div>
             </div>
         </div>
     </div>
