@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sổ Nợ Cá Nhân — Theo dõi hai chiều: người khác nợ tôi & tôi nợ người khác, cấn trừ theo đối tác, trả góp và lưu trữ cục bộ an toàn.">
+    <title>Sổ Nợ Cá Nhân</title>
+    <link rel="icon" href="tachnen.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animal Island UI signature SVG blob clip-path for Modals -->
+    <svg class="sr-svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <clipPath id="animal-modal-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.501,0.005 L0.501,0.005 L0.523,0.005 L0.549,0.006 C0.704,0.01,0.796,0.017,0.825,0.027 L0.827,0.028 C0.872,0.045,0.939,0.044,0.978,0.17 C1,0.254,1,0.365,0.99,0.505 L0.988,0.513 C0.979,0.558,0.971,0.598,0.965,0.633 C0.956,0.689,0.979,0.77,0.964,0.865 C0.953,0.928,0.921,0.966,0.869,0.979 C0.821,0.986,0.773,0.992,0.726,0.995 L0.712,0.996 L0.694,0.997 C0.648,1,0.586,1,0.507,1 L0.501,1 L0.464,1 C0.385,1,0.325,0.998,0.283,0.995 C0.234,0.992,0.184,0.987,0.133,0.979 C0.081,0.966,0.05,0.928,0.039,0.865 C0.023,0.77,0.047,0.689,0.037,0.633 C0.031,0.595,0.023,0.552,0.013,0.505 C-0.006,0.365,-0.002,0.254,0.024,0.17 C0.064,0.045,0.13,0.045,0.174,0.028 L0.175,0.028 C0.204,0.017,0.303,0.009,0.474,0.005 L0.501,0.005"/>
+            </clipPath>
+        </defs>
+    </svg>
+    <div class="app-shell">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">
+                        <img src="tachnen.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg class="brand-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                            <path d="M8 7h6"/>
+                            <path d="M8 11h8"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Sổ Nợ Cá Nhân</h1>
+                        <p class="brand-sub">Ghi chép hai chiều · Lưu cục bộ trên máy</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" id="btn-theme" class="icon-btn" aria-label="Chuyển giao diện sáng / tối" title="Chuyển giao diện sáng / tối">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </button>
+
+                    <div class="dropdown-wrap">
+                        <button type="button" id="btn-data-menu" class="icon-btn" aria-label="Quản lý dữ liệu cục bộ" aria-haspopup="menu" aria-expanded="false" title="Sao lưu & dữ liệu">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+                            </svg>
+                        </button>
+                        <div id="data-menu" class="dropdown-menu" role="menu" hidden>
+                            <button type="button" role="menuitem" id="menu-export">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Xuất bản sao lưu (.json)</span>
+                            </button>
+                            <button type="button" role="menuitem" id="menu-import">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                <span>Nhập từ tệp (.json)</span>
+                            </button>
+                            <button type="button" role="menuitem" id="menu-load-sample">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+                                <span>Nạp dữ liệu mẫu</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button type="button" role="menuitem" id="menu-clear-all" class="danger-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                <span>Xóa toàn bộ dữ liệu</span>
+                            </button>
+                        </div>
+                        <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+                    </div>
+
+                    <button type="button" id="btn-open-add" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Ghi khoản mới</span>
+                        <kbd class="kbd-hint" aria-hidden="true">N</kbd>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Legacy migration banner (only shown if old 'debts' key exists) -->
+        <div id="legacy-banner" class="legacy-banner" hidden>
+            <div class="legacy-banner-inner">
+                <p id="legacy-banner-text">Phát hiện dữ liệu cũ từ phiên bản trước.</p>
+                <div class="legacy-banner-actions">
+                    <button type="button" id="btn-migrate-legacy" class="btn btn-sm btn-secondary">Chuyển sang sổ mới</button>
+                    <button type="button" id="btn-clear-legacy" class="btn btn-sm btn-ghost">Bỏ qua & xóa cũ</button>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <!-- Asymmetric Overview Bento -->
+            <section class="overview-grid" aria-label="Tổng quan công nợ">
+                <!-- Primary Net Position Card -->
+                <article class="panel net-panel">
+                    <div class="net-header">
+                        <div>
+                            <span class="panel-label">Cân đối ròng</span>
+                            <div id="net-status-pill" class="status-pill status-neutral">Cân bằng</div>
+                        </div>
+                        <div class="net-meta-stats">
+                            <span id="meta-open-count">0 khoản đang mở</span>
+                            <span class="dot-sep" aria-hidden="true"></span>
+                            <span id="meta-settled-count">0 đã tất toán</span>
+                        </div>
+                    </div>
+
+                    <div id="net-balance-value" class="net-figure mono">0 ₫</div>
+
+                    <!-- Proportional Visual Split Bar -->
+                    <div class="ratio-block">
+                        <div class="ratio-bar" role="img" aria-label="Tỷ lệ giữa phải thu và phải trả">
+                            <div id="ratio-receivable" class="ratio-seg ratio-seg-receivable" style="width: 50%"></div>
+                            <div id="ratio-payable" class="ratio-seg ratio-seg-payable" style="width: 50%"></div>
+                        </div>
+                        <div class="ratio-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot dot-receivable"></span>
+                                <span>Người khác nợ tôi: <strong id="ratio-rec-pct" class="mono">0%</strong></span>
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot dot-payable"></span>
+                                <span>Tôi nợ người khác: <strong id="ratio-pay-pct" class="mono">0%</strong></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="overdue-alert-strip" class="overdue-strip" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        <span id="overdue-strip-text"></span>
+                        <button type="button" id="btn-filter-overdue-strip" class="link-btn">Xem ngay</button>
+                    </div>
+                </article>
+
+                <!-- Directional Breakdown Stack -->
+                <div class="direction-stack">
+                    <button type="button" class="panel kpi-card kpi-receivable" data-quick-filter="receivable">
+                        <div class="kpi-top">
+                            <span class="kpi-icon-wrap kpi-icon-receivable" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                            </span>
+                            <span class="kpi-title">Người khác nợ tôi</span>
+                            <span id="kpi-rec-count" class="kpi-badge">0 khoản</span>
+                        </div>
+                        <div id="kpi-rec-amount" class="kpi-amount mono">0 ₫</div>
+                        <span class="kpi-hint">Phải thu · Nhấn để lọc</span>
+                    </button>
+
+                    <button type="button" class="panel kpi-card kpi-payable" data-quick-filter="payable">
+                        <div class="kpi-top">
+                            <span class="kpi-icon-wrap kpi-icon-payable" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                            </span>
+                            <span class="kpi-title">Tôi nợ người khác</span>
+                            <span id="kpi-pay-count" class="kpi-badge">0 khoản</span>
+                        </div>
+                        <div id="kpi-pay-amount" class="kpi-amount mono">0 ₫</div>
+                        <span class="kpi-hint">Phải trả · Nhấn để lọc</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Ledger Workspace -->
+            <section class="workspace-panel panel" aria-label="Danh sách công nợ">
+                <div class="toolbar">
+                    <div class="toolbar-row-primary">
+                        <!-- View Mode Switch -->
+                        <div class="segmented-control" role="tablist" aria-label="Chế độ hiển thị">
+                            <button type="button" role="tab" id="tab-view-entries" class="seg-btn is-active" aria-selected="true" data-view="entries">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                <span>Theo khoản</span>
+                            </button>
+                            <button type="button" role="tab" id="tab-view-people" class="seg-btn" aria-selected="false" data-view="people">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Theo người</span>
+                            </button>
+                        </div>
+
+                        <!-- Search & Sort -->
+                        <div class="toolbar-controls">
+                            <div class="search-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="search" id="search-input" placeholder="Tìm tên, ghi chú, danh mục..." aria-label="Tìm kiếm khoản nợ">
+                                <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+                            </div>
+                            <select id="sort-select" class="select-input" aria-label="Sắp xếp">
+                                <option value="newest">Mới nhất</option>
+                                <option value="amount_desc">Số tiền giảm dần</option>
+                                <option value="amount_asc">Số tiền tăng dần</option>
+                                <option value="due_soon">Sắp đến hạn</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filter Pills (for Entries view) -->
+                    <div id="filter-bar" class="filter-pills" role="group" aria-label="Bộ lọc trạng thái">
+                        <button type="button" class="pill-btn is-active" data-filter="open">Đang mở</button>
+                        <button type="button" class="pill-btn" data-filter="receivable">Người khác nợ tôi</button>
+                        <button type="button" class="pill-btn" data-filter="payable">Tôi nợ</button>
+                        <button type="button" class="pill-btn" data-filter="overdue">Quá hạn</button>
+                        <button type="button" class="pill-btn" data-filter="settled">Đã tất toán</button>
+                        <button type="button" class="pill-btn" data-filter="all">Tất cả</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Content Area -->
+                <div id="ledger-container" class="ledger-list" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Quick Add Button on Mobile -->
+    <button type="button" id="fab-add" class="fab-add" aria-label="Ghi khoản mới">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+
+    <!-- Modal: Add / Edit Entry -->
+    <div id="entry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" hidden>
+        <div class="modal-card" data-direction="receivable">
+            <div class="modal-header">
+                <h2 id="entry-modal-title">Ghi khoản mới</h2>
+                <button type="button" class="icon-btn modal-close" data-close-modal="entry-modal" aria-label="Đóng hộp thoại">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <form id="entry-form" novalidate>
+                <input type="hidden" id="entry-id">
+
+                <!-- Direction Toggle -->
+                <div class="direction-picker" role="radiogroup" aria-label="Loại khoản nợ">
+                    <label class="dir-option dir-receivable">
+                        <input type="radio" name="direction" value="receivable" checked>
+                        <span class="dir-card">
+                            <span class="dir-title">Người khác nợ tôi</span>
+                            <span class="dir-sub">Mình cho vay / ứng trước</span>
+                        </span>
+                    </label>
+                    <label class="dir-option dir-payable">
+                        <input type="radio" name="direction" value="payable">
+                        <span class="dir-card">
+                            <span class="dir-title">Tôi nợ người khác</span>
+                            <span class="dir-sub">Mình vay / mượn của họ</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field field-full">
+                        <label for="entry-person" id="entry-person-label">Tên người nợ tôi</label>
+                        <input type="text" id="entry-person" list="people-datalist" placeholder="VD: Minh Tuấn, Mẹ, Lan Anh..." required autocomplete="off">
+                        <datalist id="people-datalist"></datalist>
+                    </div>
+
+                    <div class="field field-full">
+                        <label for="entry-amount">Số tiền (VND)</label>
+                        <input type="text" id="entry-amount" inputmode="decimal" placeholder="VD: 500k, 1.5tr hoặc 500.000" required autocomplete="off">
+                        <div class="quick-chips" aria-label="Cộng nhanh số tiền">
+                            <button type="button" class="chip-btn" data-add-amount="50000">+50k</button>
+                            <button type="button" class="chip-btn" data-add-amount="100000">+100k</button>
+                            <button type="button" class="chip-btn" data-add-amount="200000">+200k</button>
+                            <button type="button" class="chip-btn" data-add-amount="500000">+500k</button>
+                            <button type="button" class="chip-btn" data-add-amount="1000000">+1tr</button>
+                        </div>
+                        <span id="entry-amount-preview" class="field-helper">Hỗ trợ nhập nhanh: 50k, 1.5tr, 250.000</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="entry-date">Ngày phát sinh</label>
+                        <input type="date" id="entry-date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="entry-due">Ngày hẹn trả <span class="optional-tag">(tuỳ chọn)</span></label>
+                        <input type="date" id="entry-due">
+                    </div>
+
+                    <div class="field">
+                        <label for="entry-category">Danh mục</label>
+                        <select id="entry-category">
+                            <option value="Bạn bè">Bạn bè</option>
+                            <option value="Gia đình">Gia đình</option>
+                            <option value="Ăn uống">Ăn uống</option>
+                            <option value="Công việc">Công việc</option>
+                            <option value="Mua sắm">Mua sắm</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="entry-note">Ghi chú <span class="optional-tag">(tuỳ chọn)</span></label>
+                        <input type="text" id="entry-note" placeholder="VD: Tiền vé xem phim, chia bill...">
+                    </div>
+                </div>
+
+                <p id="entry-form-error" class="form-error" role="alert" hidden></p>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" data-close-modal="entry-modal">Hủy</button>
+                    <button type="submit" id="entry-submit-btn" class="btn btn-primary">Lưu vào sổ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Partial Payment & History -->
+    <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" hidden>
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <h2 id="payment-modal-title">Ghi nhận thanh toán</h2>
+                <button type="button" class="icon-btn modal-close" data-close-modal="payment-modal" aria-label="Đóng hộp thoại">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <div id="payment-summary-box" class="payment-summary-box"></div>
+
+            <form id="payment-form" novalidate>
+                <input type="hidden" id="payment-entry-id">
+                <div class="field">
+                    <label for="payment-amount">Số tiền đã trả</label>
+                    <input type="text" id="payment-amount" inputmode="decimal" placeholder="VD: 200k hoặc 500.000" required autocomplete="off">
+                    <div class="quick-chips" id="payment-pct-chips">
+                        <button type="button" class="chip-btn" data-pay-pct="0.25">25%</button>
+                        <button type="button" class="chip-btn" data-pay-pct="0.5">50%</button>
+                        <button type="button" class="chip-btn" data-pay-pct="1">Tất toán 100%</button>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="payment-date">Ngày thanh toán</label>
+                        <input type="date" id="payment-date" required>
+                    </div>
+                    <div class="field">
+                        <label for="payment-note">Ghi chú</label>
+                        <input type="text" id="payment-note" placeholder="VD: Chuyển khoản VCB">
+                    </div>
+                </div>
+                <p id="payment-form-error" class="form-error" role="alert" hidden></p>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" data-close-modal="payment-modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary">Xác nhận thanh toán</button>
+                </div>
+            </form>
+
+            <div id="payment-history-section" class="payment-history-section" hidden>
+                <h3>Lịch sử thanh toán</h3>
+                <ul id="payment-history-list" class="payment-history-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification with Undo -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script defer src="ledger.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>
